@@ -1,0 +1,279 @@
+/* css/style.css — Theme tokens, layout, and ambient creature illustrations */
+/* Palette + type restyled to match a warm botanical line-art invitation look:
+   cream paper background, sepia ink illustrations, elegant serif display type. */
+
+:root {
+  /* Color tokens — vintage botanical stationery */
+  --paper: #F3E4C8;          /* base cream background */
+  --paper-deep: #ECD7B0;     /* slightly deeper cream for panels */
+  --ink: #5B3A29;            /* warm sepia ink — text, illustration linework */
+  --ink-soft: #8A6248;       /* lighter ink for secondary text */
+  --terracotta: #B97A56;     /* RSVP button, accents */
+  --terracotta-deep: #9C6142;
+  --line: rgba(91, 58, 41, 0.35); /* faint hairline rule color */
+
+  --display-face: 'Cormorant Garamond', serif;
+  --body-face: 'Jost', sans-serif;
+
+  --panel-bg: #FBF3E4;
+  --radius: 2px;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  font-family: var(--body-face);
+  font-weight: 300;
+  color: var(--ink);
+  background: var(--paper);
+  overflow-x: hidden;
+}
+
+/* ---------- Ambient background layer ---------- */
+
+.bg-layer {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  background: var(--paper);
+}
+
+/* soft vignette so the paper background isn't perfectly flat */
+.horizon-glow {
+  position: absolute;
+  left: 0; right: 0;
+  top: 0;
+  height: 100%;
+  background: radial-gradient(ellipse at center, rgba(255,250,240,0.4), rgba(91,58,41,0.06) 85%);
+  pointer-events: none;
+}
+
+.jellyfish-field, .butterfly-field {
+  position: absolute;
+  inset: 0;
+}
+
+/* Jellyfish settle in the lower two-thirds, like a corner botanical motif */
+.jellyfish-field { top: 50%; bottom: 0; }
+/* Butterflies drift through the upper portion */
+.butterfly-field { top: 0; height: 65%; }
+
+.jellyfish, .butterfly {
+  position: absolute;
+  will-change: transform;
+  opacity: 0.55;
+}
+
+.jellyfish svg, .butterfly svg { display: block; }
+
+/* Gentle bell sway + slow drift — subtler than a glowing ambient effect,
+   closer to a hand-drawn illustration nudged by a breeze */
+@keyframes jelly-drift {
+  0%   { transform: translate(0, 0) rotate(0deg); }
+  50%  { transform: translate(var(--driftX, 8px), var(--driftY, -18px)) rotate(2deg); }
+  100% { transform: translate(0, 0) rotate(0deg); }
+}
+
+.jellyfish { animation: jelly-drift var(--dur, 16s) ease-in-out infinite; animation-delay: var(--delay, 0s); }
+
+@keyframes butterfly-flight {
+  0%   { transform: translate(0, 0) rotate(0deg); }
+  25%  { transform: translate(var(--flyX, 18px), -12px) rotate(3deg); }
+  50%  { transform: translate(0, -22px) rotate(-2deg); }
+  75%  { transform: translate(calc(var(--flyX, 18px) * -1), -8px) rotate(2deg); }
+  100% { transform: translate(0, 0) rotate(0deg); }
+}
+
+.butterfly { animation: butterfly-flight var(--dur, 10s) ease-in-out infinite; animation-delay: var(--delay, 0s); }
+
+.wing-l, .wing-r {
+  transform-origin: center;
+  animation: wing-flap 1.3s ease-in-out infinite;
+}
+.wing-r { animation-delay: 0.05s; }
+
+@keyframes wing-flap {
+  0%, 100% { transform: scaleX(1); }
+  50% { transform: scaleX(0.6); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .jellyfish, .butterfly, .wing-l, .wing-r {
+    animation: none !important;
+  }
+}
+
+/* ---------- Layout ---------- */
+
+main { position: relative; z-index: 1; }
+
+.hero {
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 2rem 1.5rem;
+  position: relative;
+}
+
+/* thin bordered frame around the hero, echoing a card/invitation edge */
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: clamp(12px, 3vw, 28px);
+  border: 1px solid var(--line);
+  pointer-events: none;
+}
+
+.eyebrow {
+  font-family: var(--display-face);
+  font-style: italic;
+  font-size: 1.05rem;
+  color: var(--ink-soft);
+  opacity: 0.9;
+  margin: 0 0 1.5rem;
+}
+
+.names {
+  font-family: var(--display-face);
+  font-weight: 600;
+  font-size: clamp(3rem, 10vw, 6rem);
+  margin: 0;
+  color: var(--ink);
+  line-height: 1.05;
+  letter-spacing: 0.02em;
+}
+
+.names .amp {
+  font-style: italic;
+  font-weight: 400;
+  color: var(--terracotta-deep);
+  padding: 0 0.15em;
+}
+
+.tagline {
+  font-family: var(--body-face);
+  font-size: 0.95rem;
+  letter-spacing: 0.04em;
+  margin: 1.5rem 0 0.5rem;
+  color: var(--ink-soft);
+}
+
+.date {
+  font-family: var(--body-face);
+  letter-spacing: 0.1em;
+  font-size: 0.95rem;
+  color: var(--ink);
+  margin: 0.5rem 0 1.75rem;
+}
+
+.scroll-cue {
+  position: absolute;
+  bottom: 2.5rem;
+  color: var(--ink-soft);
+  text-decoration: none;
+  font-size: 1.3rem;
+  opacity: 0.6;
+  animation: cue-bob 2.4s ease-in-out infinite;
+}
+
+@keyframes cue-bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(8px); }
+}
+
+.panel {
+  background: var(--panel-bg);
+  color: var(--ink);
+  max-width: 640px;
+  margin: 4vh auto;
+  padding: 3rem 2rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  text-align: center;
+  box-shadow: 0 12px 40px rgba(91, 58, 41, 0.12);
+}
+
+.panel h2 {
+  font-family: var(--display-face);
+  font-weight: 600;
+  font-size: 2.1rem;
+  color: var(--ink);
+  margin-top: 0;
+}
+
+.panel p { line-height: 1.7; color: var(--ink-soft); }
+
+.detail-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+  margin: 1.5rem 0;
+}
+
+@media (max-width: 480px) {
+  .detail-grid { grid-template-columns: 1fr; }
+}
+
+.detail-card h3 {
+  font-family: var(--display-face);
+  font-style: italic;
+  color: var(--terracotta-deep);
+  margin-bottom: 0.25rem;
+}
+
+.map-link, .rsvp-button {
+  display: inline-block;
+  margin-top: 1rem;
+  font-family: var(--body-face);
+  text-decoration: none;
+  letter-spacing: 0.06em;
+}
+
+.map-link { color: var(--ink); border-bottom: 1px solid var(--terracotta); }
+
+.rsvp-button {
+  background: var(--terracotta);
+  color: var(--paper);
+  padding: 0.85rem 2.75rem;
+  border-radius: var(--radius);
+  font-weight: 500;
+  text-transform: uppercase;
+  font-size: 0.85rem;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+.rsvp-button:hover {
+  background: var(--terracotta-deep);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(185,122,86,0.35);
+}
+
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.75rem;
+}
+.gallery-grid img { width: 100%; border-radius: var(--radius); display: block; }
+
+.footer {
+  text-align: center;
+  padding: 4rem 1.5rem 3rem;
+  font-family: var(--display-face);
+  font-style: italic;
+  color: var(--ink-soft);
+}
+
+.footer p { margin: 0.3rem 0; }
+.footer-sub { opacity: 0.8; font-size: 0.95rem; }
+
+a:focus-visible, button:focus-visible {
+  outline: 2px solid var(--terracotta);
+  outline-offset: 3px;
+}
