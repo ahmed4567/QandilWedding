@@ -16,6 +16,7 @@
   --sans-ar: 'Cairo', sans-serif;
 }  
 
+
 [lang="ar"], .ar-text {
   direction: rtl;
   text-align: right;
@@ -361,7 +362,7 @@ a:not(.monogram) {
 }
 .story-copy p {
   color: var(--muted);
-  font-size: 25px;
+  font-size: 15px;
 }
 .celebration {
   background: #f3f6ff;

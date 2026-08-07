@@ -3,33 +3,6 @@
   const menuButton = document.querySelector(".menu-toggle");
   const nav = document.querySelector("#site-nav");
 
-  document
-    .querySelectorAll("[data-rsvp-open]")
-    .forEach((button) =>
-      button.addEventListener("click", () => modal.showModal()),
-    );
-  document
-    .querySelector("[data-rsvp-close]")
-    .addEventListener("click", () => modal.close());
-  modal.addEventListener("click", (event) => {
-    if (event.target === modal) modal.close();
-  });
-  document.querySelector("#rsvp-form").addEventListener("submit", (event) => {
-    event.preventDefault();
-    event.currentTarget.hidden = true;
-    modal.querySelector(".form-success").hidden = false;
-  });
-  menuButton.addEventListener("click", () => {
-    const isOpen = nav.classList.toggle("open");
-    menuButton.setAttribute("aria-expanded", String(isOpen));
-  });
-  nav.querySelectorAll("a").forEach((link) =>
-    link.addEventListener("click", () => {
-      nav.classList.remove("open");
-      menuButton.setAttribute("aria-expanded", "false");
-    }),
-  );
-
   const ambientLayer = document.querySelector(".ambient-creatures");
   const motionPreference = window.matchMedia(
     "(prefers-reduced-motion: reduce)",
