@@ -12,6 +12,21 @@
   --serif: "Playfair Display", Georgia, serif;
   --sans: Manrope, Arial, sans-serif;
   --shadow: 0 18px 55px rgba(75, 91, 148, 0.09);
+  --serif-ar: 'Amiri', serif;
+  --sans-ar: 'Cairo', sans-serif;
+}  
+
+[lang="ar"], .ar-text {
+  direction: rtl;
+  text-align: right;
+}
+
+h1[lang="ar"], h2[lang="ar"], h3[lang="ar"] {
+  font-family: var(--serif-ar);
+}
+
+body[lang="ar"], .ar-text p {
+  font-family: var(--sans-ar);
 }
 * {
   box-sizing: border-box;
