@@ -361,7 +361,7 @@ a:not(.monogram) {
 }
 .story-copy p {
   color: var(--muted);
-  font-size: 15px;
+  font-size: 25px;
 }
 .celebration {
   background: #f3f6ff;
