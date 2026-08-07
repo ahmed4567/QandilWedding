@@ -1,73 +1,80 @@
-// js/main.js — spawns a handful of randomized jellyfish and butterflies into the
-// fixed background layer. Pure CSS handles the actual motion (see style.css);
-// this just randomizes position/size/timing so the field doesn't look synced.
-
 (function () {
-  const JELLYFISH_COUNT = 7;
-  const BUTTERFLY_COUNT = 6;
+  const modal = document.querySelector('.rsvp-modal');
+  const menuButton = document.querySelector('.menu-toggle');
+  const nav = document.querySelector('#site-nav');
 
-  const jellyfishSVG = (color) => `
-    <svg width="48" height="60" viewBox="0 0 48 60" xmlns="http://www.w3.org/2000/svg">
-      <path d="M24 2 C40 2 46 16 46 24 C46 34 38 38 24 38 C10 38 2 34 2 24 C2 16 8 2 24 2 Z"
-            fill="${color}" opacity="0.55"/>
-      <g stroke="${color}" stroke-width="1.5" stroke-linecap="round" opacity="0.5">
-        <path d="M12 36 C10 44 14 50 11 58"/>
-        <path d="M20 38 C19 46 23 50 20 58"/>
-        <path d="M28 38 C29 46 25 50 28 58"/>
-        <path d="M36 36 C38 44 34 50 37 58"/>
-      </g>
-    </svg>`;
+  document.querySelectorAll('[data-rsvp-open]').forEach((button) => button.addEventListener('click', () => modal.showModal()));
+  document.querySelector('[data-rsvp-close]').addEventListener('click', () => modal.close());
+  modal.addEventListener('click', (event) => { if (event.target === modal) modal.close(); });
+  document.querySelector('#rsvp-form').addEventListener('submit', (event) => {
+    event.preventDefault();
+    event.currentTarget.hidden = true;
+    modal.querySelector('.form-success').hidden = false;
+  });
+  menuButton.addEventListener('click', () => {
+    const isOpen = nav.classList.toggle('open');
+    menuButton.setAttribute('aria-expanded', String(isOpen));
+  });
+  nav.querySelectorAll('a').forEach((link) => link.addEventListener('click', () => {
+    nav.classList.remove('open'); menuButton.setAttribute('aria-expanded', 'false');
+  }));
 
-  const butterflySVG = (color) => `
-    <svg width="36" height="30" viewBox="0 0 36 30" xmlns="http://www.w3.org/2000/svg">
-      <g class="wing-l" style="transform-origin:18px 15px;">
-        <path d="M18 15 C10 2 0 4 2 14 C3 20 12 22 18 15 Z" fill="${color}" opacity="0.8"/>
-      </g>
-      <g class="wing-r" style="transform-origin:18px 15px;">
-        <path d="M18 15 C26 2 36 4 34 14 C33 20 24 22 18 15 Z" fill="${color}" opacity="0.8"/>
-      </g>
-      <line x1="18" y1="9" x2="18" y2="22" stroke="${color}" stroke-width="1.5"/>
-    </svg>`;
+  const ambientLayer = document.querySelector('.ambient-creatures');
+  const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const tints = ['#7d96e8', '#a9b8f4', '#e8b7c8', '#f3d3dd'];
+  const random = (min, max) => min + Math.random() * (max - min);
+  const jellyfish = '<svg viewBox="0 0 100 120" fill="none" aria-hidden="true"><path d="M19 56c0-23 14-39 31-39s31 16 31 39c0 6-2 11-4 16H23c-2-5-4-10-4-16Z" fill="currentColor" fill-opacity=".24" stroke="currentColor" stroke-width="2"/><path d="M26 59c13-10 35-10 48 0" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M32 72c-5 11 5 13 0 24M43 72c5 9-4 16 2 28M55 72c-4 10 5 14 0 25M67 72c5 10-4 14 1 23" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+  const butterfly = '<svg viewBox="0 0 100 88" fill="none" aria-hidden="true"><path d="M48 43C37 8 11 10 13 32c1 15 17 21 35 14Z" fill="currentColor" fill-opacity=".32" stroke="currentColor" stroke-width="1.8"/><path d="M52 43c11-35 37-33 35-11-1 15-17 21-35 14Z" fill="currentColor" fill-opacity=".2" stroke="currentColor" stroke-width="1.8"/><path d="M49 40c-4 12-1 23 1 30M51 40c4 12 1 23-1 30" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M48 40c-5-9-10-11-14-12M52 40c5-9 10-11 14-12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>';
 
-  const jellyColors = ["#8ED9CC", "#F5E9DA", "#D4AF6A"];
-  const butterflyColors = ["#F5E9DA", "#E8927C", "#D4AF6A"];
-
-  function rand(min, max) {
-    return Math.random() * (max - min) + min;
+  function clearAmbient() {
+    ambientLayer.replaceChildren();
   }
 
-  function spawn(field, markup, count) {
-    for (let i = 0; i < count; i++) {
-      const el = document.createElement("div");
-      el.className = field === jellyfishField ? "jellyfish" : "butterfly";
-      el.style.left = rand(2, 90) + "%";
-      el.style.top = rand(2, 85) + "%";
-      el.style.setProperty("--dur", rand(8, 16).toFixed(1) + "s");
-      el.style.setProperty("--delay", rand(0, 6).toFixed(1) + "s");
-      el.style.setProperty("--driftX", rand(-20, 20).toFixed(0) + "px");
-      el.style.setProperty("--driftY", rand(-50, -20).toFixed(0) + "px");
-      el.style.setProperty("--flyX", rand(20, 50).toFixed(0) + "px");
-      const scale = rand(0.6, 1.3).toFixed(2);
-      el.style.transform = `scale(${scale})`;
-      el.innerHTML = markup;
-      field.appendChild(el);
+  function createCreature(type) {
+    const creature = document.createElement('span');
+    // A 300% increase means four times the original base size.
+    const size = type === 'jellyfish' ? random(46, 74) * 4 : random(26, 44) * 4;
+    creature.className = `ambient-creature ambient-creature--${type}`;
+    creature.innerHTML = type === 'jellyfish' ? jellyfish : butterfly;
+    creature.style.left = `${random(4, 90)}vw`;
+    creature.style.top = `${random(14, 76)}vh`;
+    creature.style.setProperty('--size', `${size}px`);
+    creature.style.setProperty('--tint', tints[Math.floor(Math.random() * tints.length)]);
+    const scale = random(0.72, 1.22);
+    const rotation = random(-18, 18);
+    creature.style.setProperty('--scale', scale.toFixed(2));
+    creature.style.setProperty('--end-scale', (scale * 0.92).toFixed(2));
+    creature.style.setProperty('--opacity', random(0.42, 0.68).toFixed(2));
+    creature.style.setProperty('--rotation', `${rotation.toFixed(0)}deg`);
+    creature.style.setProperty('--end-rotation', `${(rotation + random(-18, 22)).toFixed(0)}deg`);
+    creature.style.setProperty('--drift-x', `${random(-105, 105).toFixed(0)}px`);
+    creature.style.setProperty('--drift-y', `${random(-68, 68).toFixed(0)}px`);
+    creature.style.setProperty('--delay', `${random(0, 240).toFixed(0)}ms`);
+    creature.style.setProperty('--duration', `${random(2800, 4400).toFixed(0)}ms`);
+    ambientLayer.append(creature);
+  }
+
+  function releaseCreatures() {
+    if (motionPreference.matches) return;
+    const jellyfishCount = Math.random() > 0.52 ? 2 : 1;
+    const butterflyCount = Math.random() > 0.42 ? 3 : 2;
+    const transitionCount = jellyfishCount + butterflyCount;
+    while (ambientLayer.childElementCount + transitionCount > 8) ambientLayer.firstElementChild.remove();
+    for (let i = 0; i < jellyfishCount; i += 1) createCreature('jellyfish');
+    for (let i = 0; i < butterflyCount; i += 1) createCreature('butterfly');
+  }
+
+  let activeSection;
+  const sections = document.querySelectorAll('main > section');
+  const observer = new IntersectionObserver((entries) => {
+    const visible = entries
+      .filter((entry) => entry.isIntersecting)
+      .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+    if (visible && visible.target !== activeSection) {
+      activeSection = visible.target;
+      releaseCreatures();
     }
-  }
-
-  const jellyfishField = document.getElementById("jellyfishField");
-  const butterflyField = document.getElementById("butterflyField");
-
-  if (jellyfishField) {
-    for (let i = 0; i < JELLYFISH_COUNT; i++) {
-      const color = jellyColors[i % jellyColors.length];
-      spawn(jellyfishField, jellyfishSVG(color), 1);
-    }
-  }
-
-  if (butterflyField) {
-    for (let i = 0; i < BUTTERFLY_COUNT; i++) {
-      const color = butterflyColors[i % butterflyColors.length];
-      spawn(butterflyField, butterflySVG(color), 1);
-    }
-  }
-})();
+  }, { rootMargin: '-38% 0px -42% 0px', threshold: [0, 0.08, 0.2] });
+  sections.forEach((section) => observer.observe(section));
+  motionPreference.addEventListener('change', (event) => { if (event.matches) clearAmbient(); });
+}());

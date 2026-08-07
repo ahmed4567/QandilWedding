@@ -1,0 +1,85 @@
+<!-- index.html — Wedding invitation landing page (structure + content) -->
+<!-- Edit the bracketed placeholders below with real names, date, venue, and RSVP link -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>We're Getting Married</title>
+<meta name="description" content="Join us as we celebrate our wedding on September 9, 2026.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+
+<!-- Fixed ambient background: horizon gradient + drifting jellyfish (below) and butterflies (above) -->
+<div class="bg-layer" aria-hidden="true">
+  <div class="horizon-glow"></div>
+  <div class="jellyfish-field" id="jellyfishField"></div>
+  <div class="butterfly-field" id="butterflyField"></div>
+</div>
+
+<main>
+
+  <!-- Hero -->
+  <section class="hero">
+      <img style="width: 25%; position: absolute; height: auto; opacity: 0.5;" src="assets/svg/QB.png" alt="" class="foreground">
+    <p class="eyebrow">Together with our families</p>
+    <h1 class="names">Mohamed</h1>
+    <h2 class="amp">&amp;</h2>
+    <h1 class="names">Shima</h1>
+    <p class="tagline">request the pleasure of your company</p>
+    <p class="date">September 9, 2026</p>
+    <a href="#details" class="scroll-cue" aria-label="Scroll to details">↓</a>
+  </section>
+
+  <!-- Our Story (optional — trim or expand) -->
+  <section class="panel story" id="story">
+    <h2>Our Story</h2>
+    <p>
+      [A few warm lines about how you met, or a favorite memory. Keep it short —
+      two or three sentences read best on a phone screen.]
+    </p>
+  </section>
+
+  <!-- Event Details -->
+  <section class="panel details" id="details">
+    <h2>The Details</h2>
+    <div class="detail-grid">
+      <div class="detail-card">
+        <h3>Ceremony</h3>
+        <p>[Time]</p>
+        <p>[Venue name, address]</p>
+      </div>
+    </div>
+    <a href="https://www.google.com/maps/place/%D9%82%D8%A7%D8%B9%D8%A7%D8%AA+%D8%A7%D9%84%D8%A8%D8%A7%D8%B1%D9%88%D9%86%E2%80%AD/@30.1104156,31.263212,21z/data=!4m6!3m5!1s0x1458151714679c15:0xb978a1301850f5b4!8m2!3d30.1104157!4d31.263373!16s%2Fg%2F11hf5lrd9x?entry=ttu&g_ep=EgoyMDI2MDcyMi4wIKXMDSoASAFQAw%3D%3D" class="map-link" target="_blank" rel="noopener">View on map →</a>
+  </section>
+
+  
+
+  <!-- Gallery (optional) -->
+  <!--
+  <section class="panel gallery" id="gallery">
+    <h2>Moments</h2>
+    <div class="gallery-grid">
+      <img src="assets/photo1.jpg" alt="">
+      <img src="assets/photo2.jpg" alt="">
+      <img src="assets/photo3.jpg" alt="">
+    </div>
+  </section>
+  -->
+
+  <footer class="footer">
+    <p>With love, Mohamed &amp; Shima</p>
+    <p class="footer-sub">We can't wait to celebrate with you</p>
+  </footer>
+
+</main>
+
+<script src="js/main.js"></script>
+</body>
+</html>

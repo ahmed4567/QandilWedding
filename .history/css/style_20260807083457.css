@@ -1,0 +1,329 @@
+/* css/style.css — Design system: soft watercolor / ocean-inspired wedding invite.
+   Palette: jellyfish blue, lavender, blush pink, ivory. Airy, editorial, minimal. */
+
+:root {
+  /* ---- Color system ---- */
+  --jelly-blue: #7D96E8;      /* primary — buttons, links, icons, active states */
+  --jelly-blue-hover: #647FD6;
+  --lavender: #A9B8F4;        /* secondary — section backgrounds, cards, hovers */
+  --blush: #E8B7C8;           /* accent — small highlights, decorative flowers */
+  --soft-rose: #F3D3DD;       /* secondary accent — hover bg, dividers, badges */
+
+  --ivory: #FAF8F5;
+  --white: #FFFFFF;
+
+  --text-primary: #404248;
+  --text-secondary: #737A87;
+  --border: #E9EDF5;
+
+  --display-face: 'Playfair Display', serif;
+  --body-face: 'Inter', sans-serif;
+
+  --radius-card: 24px;
+  --radius-button: 16px;
+
+  --shadow-soft: 0 12px 40px rgba(125, 150, 232, 0.12);
+  --shadow-card: 0 8px 30px rgba(64, 66, 72, 0.06);
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  font-family: var(--body-face);
+  font-weight: 400;
+  color: var(--text-primary);
+  background: var(--ivory);
+  overflow-x: hidden;
+}
+
+/* ---------- Ambient background layer ---------- */
+
+.bg-layer {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  background: linear-gradient(135deg, #FAF8F5, #F7ECF3, #EEF3FF);
+}
+
+/* very soft — barely-there wash rather than a visible glow */
+.horizon-glow {
+  position: absolute;
+  left: 0; right: 0;
+  top: 0;
+  height: 100%;
+  background: radial-gradient(ellipse at center, rgba(255,255,255,0.5), rgba(169,184,244,0.05) 85%);
+  pointer-events: none;
+}
+
+.jellyfish-field, .butterfly-field {
+  position: absolute;
+  inset: 0;
+}
+
+.jellyfish-field { top: 5%; bottom: 0; }
+.butterfly-field { top: 0; height: 65%; }
+
+.jellyfish, .butterfly {
+  position: absolute;
+  will-change: transform;
+  opacity: 0.5;
+}
+
+.jellyfish svg, .butterfly svg { display: block; }
+
+/* Gentle bell sway + slow drift — calm, unhurried motion */
+@keyframes jelly-drift {
+  0%   { transform: translate(0, 0) rotate(0deg); }
+  50%  { transform: translate(var(--driftX, 8px), var(--driftY, -18px)) rotate(2deg); }
+  100% { transform: translate(0, 0) rotate(0deg); }
+}
+
+.jellyfish { animation: jelly-drift var(--dur, 16s) ease-in-out infinite; animation-delay: var(--delay, 0s); }
+
+@keyframes butterfly-flight {
+  0%   { transform: translate(0, 0) rotate(0deg); }
+  25%  { transform: translate(var(--flyX, 18px), -12px) rotate(3deg); }
+  50%  { transform: translate(0, -22px) rotate(-2deg); }
+  75%  { transform: translate(calc(var(--flyX, 18px) * -1), -8px) rotate(2deg); }
+  100% { transform: translate(0, 0) rotate(0deg); }
+}
+
+.butterfly { animation: butterfly-flight var(--dur, 10s) ease-in-out infinite; animation-delay: var(--delay, 0s); }
+
+.wing-l, .wing-r {
+  transform-origin: center;
+  animation: wing-flap 1.3s ease-in-out infinite;
+}
+.wing-r { animation-delay: 0.05s; }
+
+@keyframes wing-flap {
+  0%, 100% { transform: scaleX(1); }
+  50% { transform: scaleX(0.6); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .jellyfish, .butterfly, .wing-l, .wing-r {
+    animation: none !important;
+  }
+}
+
+/* ---------- Layout ---------- */
+
+main { position: relative; z-index: 1; }
+
+.hero {
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 2rem 1.5rem;
+  position: relative;
+}
+
+/* thin, quiet frame — editorial invitation card feel */
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: clamp(12px, 3vw, 32px);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  pointer-events: none;
+}
+
+.eyebrow {
+  font-family: var(--body-face);
+  font-weight: 400;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+  margin: 0 0 1.5rem;
+}
+
+.names {
+  font-family: var(--display-face);
+  font-weight: 600;
+  font-size: clamp(2.75rem, 9vw, 5.5rem);
+  margin: 0;
+  color: var(--text-primary);
+  line-height: 1.08;
+  letter-spacing: 0.01em;
+}
+
+.amp {
+  font-family: var(--display-face);
+  font-style: italic;
+  font-weight: 400;
+  font-size: clamp(1.5rem, 4vw, 2.25rem);
+  color: var(--jelly-blue);
+  margin: 0.2em 0;
+}
+
+.tagline {
+  font-family: var(--body-face);
+  font-weight: 400;
+  font-size: 1rem;
+  letter-spacing: 0.02em;
+  margin: 1.75rem 0 0.5rem;
+  color: var(--text-secondary);
+}
+
+.date {
+  font-family: var(--body-face);
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  font-size: 0.95rem;
+  color: var(--jelly-blue-hover);
+  margin: 0.5rem 0 1.75rem;
+}
+
+.scroll-cue {
+  position: absolute;
+  bottom: 2.5rem;
+  color: var(--text-secondary);
+  text-decoration: none;
+  font-size: 1.3rem;
+  opacity: 0.6;
+  animation: cue-bob 2.4s ease-in-out infinite;
+  transition: opacity 300ms ease;
+}
+.scroll-cue:hover { opacity: 1; }
+
+@keyframes cue-bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(8px); }
+}
+
+/* Cards: large radius, soft shadow, thin border, white/ivory fill */
+.panel {
+  background: var(--white);
+  color: var(--text-primary);
+  max-width: 640px;
+  margin: 4vh auto;
+  padding: 3.25rem 2.5rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  text-align: center;
+  box-shadow: var(--shadow-card);
+  animation: panel-rise 600ms ease both;
+}
+
+@keyframes panel-rise {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .panel { animation: none; }
+}
+
+.panel h2 {
+  font-family: var(--display-face);
+  font-weight: 600;
+  font-size: 2rem;
+  color: var(--text-primary);
+  margin-top: 0;
+}
+
+.panel p { line-height: 1.75; color: var(--text-secondary); }
+
+.detail-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+  margin: 1.5rem 0;
+}
+
+.detail-card {
+  background: var(--ivory);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 1.5rem;
+}
+
+.detail-card h3 {
+  font-family: var(--display-face);
+  font-style: italic;
+  font-weight: 600;
+  color: var(--jelly-blue-hover);
+  margin: 0 0 0.4rem;
+}
+
+/* Secondary button style — white bg, blue border/text, soft hover fill */
+.map-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4em;
+  margin-top: 1.25rem;
+  padding: 0.75rem 1.75rem;
+  font-family: var(--body-face);
+  font-weight: 500;
+  font-size: 0.9rem;
+  text-decoration: none;
+  letter-spacing: 0.02em;
+  color: var(--jelly-blue-hover);
+  background: var(--white);
+  border: 1.5px solid var(--jelly-blue);
+  border-radius: var(--radius-button);
+  transition: background 300ms ease, transform 300ms ease;
+}
+
+.map-link:hover {
+  background: #EEF2FF;
+  transform: translateY(-1px);
+}
+
+/* Primary button — kept for an RSVP or other primary CTA if reintroduced */
+.rsvp-button {
+  display: inline-block;
+  margin-top: 1.25rem;
+  padding: 0.9rem 2.5rem;
+  font-family: var(--body-face);
+  font-weight: 500;
+  font-size: 0.9rem;
+  text-decoration: none;
+  letter-spacing: 0.02em;
+  color: var(--white);
+  background: var(--jelly-blue);
+  border-radius: var(--radius-button);
+  transition: background 300ms ease, transform 300ms ease, box-shadow 300ms ease;
+}
+
+.rsvp-button:hover {
+  background: var(--jelly-blue-hover);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-soft);
+}
+
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.75rem;
+}
+.gallery-grid img {
+  width: 100%;
+  border-radius: 18px;
+  display: block;
+}
+
+.footer {
+  text-align: center;
+  padding: 4rem 1.5rem 3rem;
+  font-family: var(--display-face);
+  font-style: italic;
+  color: var(--text-secondary);
+}
+
+.footer p { margin: 0.3rem 0; }
+.footer-sub { opacity: 0.85; font-size: 0.95rem; }
+
+a:focus-visible, button:focus-visible {
+  outline: 2px solid var(--jelly-blue);
+  outline-offset: 3px;
+}
