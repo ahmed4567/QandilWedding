@@ -16,7 +16,10 @@
   --sans-ar: 'Cairo', sans-serif;
 }  
 
-
+.arabic-text {
+    direction: rtl;
+    text-align: right;
+}
 [lang="ar"], .ar-text {
   direction: rtl;
   text-align: right;
