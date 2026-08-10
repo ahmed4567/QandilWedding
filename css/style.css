@@ -366,6 +366,24 @@ a:not(.monogram) {
     z-index: 1;
 }
 
+.Baron-art img {
+    width: 100%;
+    height: 100%;
+
+    display: block;
+
+    object-fit: cover;
+    object-position: center;
+
+    border-radius: inherit;
+
+    /* يخفف حدة الصورة ويجعلها مندمجة مع التصميم */
+    opacity: 0.92;
+
+    position: relative;
+    z-index: 1;
+}
+
 
 .story-art:after {
   width: 530px;
