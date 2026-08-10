@@ -368,14 +368,9 @@ a:not(.monogram) {
 
 .Baron-art img {
     width: 100%;
- 
     display: block;
-
-  
- 
     /* يخفف حدة الصورة ويجعلها مندمجة مع التصميم */
     opacity: 0.92;
-
   }
 
 
